@@ -10,7 +10,7 @@ RUN set -eux; \
     rm -rf /var/lib/apt/lists/*
 
 # potentially not worth patching
-FROM alpine:3.24.4@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf AS jar-patch
+FROM alpine:3.25.1@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e AS jar-patch
 ARG COMMONS_LANG3_VERSION=3.18.0
 ARG COMMONS_LANG3_SHA1=fb14946f0e39748a6571de0635acbe44e7885491
 RUN apk add --no-cache curl zip unzip
@@ -24,7 +24,7 @@ RUN set -eux; \
     (cd new && zip -q -r ../pdftk-all.jar .)
 
 # build gotenberg binary from patched Go (ideally remove when gotenberg updates go)
-FROM golang:1.27.4-trixie@sha256:f18c3d73a184fb0582828510722e723b63a93f7188d11dd223d9be6f6880e65d AS go-patch
+FROM golang:1.27.5-trixie@sha256:9e90ede802d84ae4c908cea5ebd9751386bd5c925d94e51c45b38844341e4e50 AS go-patch
 ARG BROTOLI_COMMIT=33c2a9884269798192b5ecf171288f98939dbe42
 ARG ECHO_COMMIT=a6a9673a54d2c719ceb32ce6a929d35483acfb2b
 ARG GO_JOSE_COMMIT=a0111f82742fa92bceec9ede40845e73319e6230
